@@ -1,0 +1,34 @@
+services:
+  postgres:
+    image: postgres:17
+    container_name: foodscale-postgres
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+
+      IDENTITY_DB: ${IDENTITY_DB}
+      IDENTITY_DB_USER: ${IDENTITY_DB_USER}
+      IDENTITY_DB_PASSWORD: ${IDENTITY_DB_PASSWORD}
+
+      RESTAURANT_DB: ${RESTAURANT_DB}
+      RESTAURANT_DB_USER: ${RESTAURANT_DB_USER}
+      RESTAURANT_DB_PASSWORD: ${RESTAURANT_DB_PASSWORD}
+
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+
+    volumes:
+      - foodscale_postgres_data:/var/lib/postgresql/data
+      - ./infrastructure/docker/init-db.sh:/docker-entrypoint-initdb.d/01-init-db.sh:ro
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  foodscale_postgres_data:
