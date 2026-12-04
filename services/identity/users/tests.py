@@ -111,3 +111,35 @@ class UserRegistrationAPITests(APITestCase):
         )
 
         self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+
+
+    def test_registration_rejects_short_password(self):
+        payload = self.payload.copy()
+        payload["password"] = "short123"
+
+        response = self.client.post(
+            self.url,
+            payload,
+            format="json",
+        )
+
+        self.assertEqual(
+            response.status_code,
+            status.HTTP_400_BAD_REQUEST,
+        )
+
+
+    def test_registration_rejects_numeric_only_password(self):
+        payload = self.payload.copy()
+        payload["password"] = "123456789012"
+
+        response = self.client.post(
+            self.url,
+            payload,
+            format="json",
+        )
+
+        self.assertEqual(
+            response.status_code,
+            status.HTTP_400_BAD_REQUEST,
+        )
