@@ -158,3 +158,19 @@ class UserRegistrationAPITests(APITestCase):
             response.status_code,
             status.HTTP_400_BAD_REQUEST,
         )
+
+    def test_registration_rejects_password_similar_to_first_name(self):
+        payload = self.payload.copy()
+        payload["first_name"] = "Alexandria"
+        payload["password"] = "Alexandria123!"
+
+        response = self.client.post(
+            self.url,
+            payload,
+            format="json",
+        )
+
+        self.assertEqual(
+            response.status_code,
+            status.HTTP_400_BAD_REQUEST,
+        )
