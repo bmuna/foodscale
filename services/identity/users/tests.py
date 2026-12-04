@@ -143,3 +143,18 @@ class UserRegistrationAPITests(APITestCase):
             response.status_code,
             status.HTTP_400_BAD_REQUEST,
         )
+
+    def test_registration_rejects_common_password(self):
+        payload = self.payload.copy()
+        payload["password"] = "password12345"
+
+        response = self.client.post(
+            self.url,
+            payload,
+            format="json",
+        )
+
+        self.assertEqual(
+            response.status_code,
+            status.HTTP_400_BAD_REQUEST,
+        )
