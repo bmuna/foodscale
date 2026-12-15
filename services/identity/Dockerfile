@@ -8,8 +8,9 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 COPY . .
 
-RUN addgroup --system app && adduser --system --ingroup app app \
-    && chown -R app:app /app
+RUN addgroup --system app \
+    && adduser --system --home /home/app --ingroup app app \
+    && chown -R app:app /app /home/app
 
 USER app
 

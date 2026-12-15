@@ -81,7 +81,7 @@ DATABASES = {
         "NAME": env("IDENTITY_DB"),
         "USER": env("IDENTITY_DB_USER"),
         "PASSWORD": env("IDENTITY_DB_PASSWORD"),
-        "HOST": "localhost",
+        "HOST": env("IDENTITY_DB_HOST", default="localhost"),
         "PORT": "5432",
     }
 }
